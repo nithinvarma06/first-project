@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Book Equipment</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+
+🚜 FarmRent
+
+</div>
+
+<ul>
+
+<li><a href="/farmer_dashboard">Dashboard</a></li>
+
+<li><a href="/booking_history">My Bookings</a></li>
+
+<li><a href="/profile">Profile</a></li>
+
+<li><a href="/farmer_logout">Logout</a></li>
+
+</ul>
+
+</nav>
+
+<div class="booking-container">
+
+<div class="booking-card">
+
+<div class="left">
+
+<img
+src="{{ url_for('static',
+filename='images/' ~ machine.image) }}"
+class="booking-image">
+
+</div>
+
+<div class="right">
+
+<h1>
+
+{{ machine.machine_name }}
+
+</h1>
+
+<p>
+
+{{ machine.description }}
+
+</p>
+
+<h2>
+
+₹{{ machine.rent_per_day }} / Day
+
+</h2>
+
+<form method="POST">
+
+<label>
+
+Booking Start Date
+
+</label>
+
+<input
+
+type="date"
+
+id="start"
+
+name="start_date"
+
+required>
+
+<label>
+
+Booking End Date
+
+</label>
+
+<input
+
+type="date"
+
+id="end"
+
+name="end_date"
+
+required>
+
+<div class="summary">
+
+<h3>
+
+Booking Summary
+
+</h3>
+
+<p>
+
+Days :
+
+<span id="days">
+
+0
+
+</span>
+
+</p>
+
+<p>
+
+Total Rent :
+
+₹
+
+<span id="total">
+
+0
+
+</span>
+
+</p>
+
+</div>
+
+<button type="submit">
+
+Confirm Booking
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const rent={{ machine.rent_per_day }};
+
+const start=document.getElementById("start");
+
+const end=document.getElementById("end");
+
+function calculate(){
+
+if(start.value && end.value){
+
+const d1=new Date(start.value);
+
+const d2=new Date(end.value);
+
+const diff=(d2-d1)/(1000*60*60*24)+1;
+
+if(diff>0){
+
+document.getElementById("days").innerHTML=diff;
+
+document.getElementById("total").innerHTML=diff*rent;
+
+}
+
+else{
+
+document.getElementById("days").innerHTML=0;
+
+document.getElementById("total").innerHTML=0;
+
+}
+
+}
+
+}
+
+start.addEventListener("change",calculate);
+
+end.addEventListener("change",calculate);
+
+</script>
+
+</body>
+
+</html>

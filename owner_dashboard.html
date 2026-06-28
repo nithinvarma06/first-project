@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Owner Dashboard</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+
+🚜 FarmRent Admin
+
+</div>
+
+<ul>
+
+<li><a href="/owner_dashboard">Dashboard</a></li>
+
+<li><a href="/machines">Machines</a></li>
+
+<li><a href="/pending_requests">Pending</a></li>
+
+<li><a href="/approved_bookings">Approved</a></li>
+
+<li><a href="/owner_logout">Logout</a></li>
+
+</ul>
+
+</nav>
+
+<div class="dashboard">
+
+<h1>
+
+Welcome Admin 👨‍💼
+
+</h1>
+
+<p>
+
+Manage your farming equipment rental system from one place.
+
+</p>
+
+<div class="dashboard-cards">
+
+<div class="dashboard-card">
+
+<h2>
+
+🚜 Total Machines
+
+</h2>
+
+<h1>
+
+{{ total_machines }}
+
+</h1>
+
+</div>
+
+<div class="dashboard-card">
+
+<h2>
+
+⏳ Pending Bookings
+
+</h2>
+
+<h1>
+
+{{ pending }}
+
+</h1>
+
+</div>
+
+<div class="dashboard-card">
+
+<h2>
+
+✅ Approved Bookings
+
+</h2>
+
+<h1>
+
+{{ approved }}
+
+</h1>
+
+</div>
+
+<div class="dashboard-card">
+
+<h2>
+
+❌ Rejected Bookings
+
+</h2>
+
+<h1>
+
+{{ rejected }}
+
+</h1>
+
+</div>
+
+</div>
+
+<div class="admin-actions">
+
+<a href="/add_machine" class="action-btn">
+
+➕ Add Machine
+
+</a>
+
+<a href="/machines" class="action-btn">
+
+🚜 Manage Machines
+
+</a>
+
+<a href="/pending_requests" class="action-btn">
+
+📋 Pending Requests
+
+</a>
+
+<a href="/approved_bookings" class="action-btn">
+
+✅ Approved Bookings
+
+</a>
+
+<a href="/booking_history" class="action-btn">
+📖 Booking History
+
+</a>
+
+<a href="/owner_logout" class="action-btn logout-btn">
+
+🚪 Logout
+
+</a>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

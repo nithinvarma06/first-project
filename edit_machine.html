@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Edit Machine</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+
+🚜 FarmRent Admin
+
+</div>
+
+<ul>
+
+<li><a href="/owner_dashboard">Dashboard</a></li>
+
+<li><a href="/machines">Machines</a></li>
+
+<li><a href="/pending_bookings">Pending</a></li>
+
+<li><a href="/approved_bookings">Approved</a></li>
+
+<li><a href="/owner_logout">Logout</a></li>
+
+</ul>
+
+</nav>
+
+<div class="form-container">
+
+<div class="form-card">
+
+<h1>
+
+Edit Machine
+
+</h1>
+
+<form method="POST">
+
+<label>
+
+Machine Name
+
+</label>
+
+<select name="machine_name" required>
+
+<option {% if machine.machine_name=="Tractor" %}selected{% endif %}>
+Tractor
+</option>
+
+<option {% if machine.machine_name=="Harvester" %}selected{% endif %}>
+Harvester
+</option>
+
+<option {% if machine.machine_name=="Drone Sprayer" %}selected{% endif %}>
+Drone Sprayer
+</option>
+
+<option {% if machine.machine_name=="Rotavator" %}selected{% endif %}>
+Rotavator
+</option>
+
+<option {% if machine.machine_name=="Power Sprayer" %}selected{% endif %}>
+Power Sprayer
+</option>
+
+<option {% if machine.machine_name=="Cultivator" %}selected{% endif %}>
+Cultivator
+</option>
+
+<option {% if machine.machine_name=="Seed Drill" %}selected{% endif %}>
+Seed Drill
+</option>
+
+<option {% if machine.machine_name=="Rice Transplanter" %}selected{% endif %}>
+Rice Transplanter
+</option>
+
+<option {% if machine.machine_name=="Mini Tractor" %}selected{% endif %}>
+Mini Tractor
+</option>
+
+<option {% if machine.machine_name=="Thresher" %}selected{% endif %}>
+Thresher
+</option>
+
+</select>
+
+<label>
+
+Rent Per Day
+
+</label>
+
+<input
+type="number"
+name="rent"
+value="{{ machine.rent_per_day }}"
+required>
+
+<label>
+
+Description
+
+</label>
+
+<textarea
+name="description"
+rows="4"
+required>{{ machine.description }}</textarea>
+
+<label>
+
+Status
+
+</label>
+
+<select name="status">
+
+<option value="Available"
+{% if machine.status=="Available" %}
+selected
+{% endif %}>
+
+Available
+
+</option>
+
+<option value="Unavailable"
+{% if machine.status=="Unavailable" %}
+selected
+{% endif %}>
+
+Unavailable
+
+</option>
+
+</select>
+
+<label>
+
+Image Name
+
+</label>
+
+<input
+type="text"
+name="image"
+value="{{ machine.image }}"
+required>
+
+<p>
+
+Current Image
+
+</p>
+
+<img
+src="{{ url_for('static',
+filename='images/' + machine.image) }}"
+class="preview-image">
+
+<br><br>
+
+<button type="submit">
+
+Update Machine
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Add Machine</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+
+🚜 FarmRent Admin
+
+</div>
+
+<ul>
+
+<li><a href="/owner_dashboard">Dashboard</a></li>
+
+<li><a href="/machines">Machines</a></li>
+
+<li><a href="/pending_bookings">Pending</a></li>
+
+<li><a href="/approved_bookings">Approved</a></li>
+
+<li><a href="/owner_logout">Logout</a></li>
+
+</ul>
+
+</nav>
+
+<div class="form-container">
+
+<div class="form-card">
+
+<h1>
+
+Add New Equipment
+
+</h1>
+
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+{% for message in messages %}
+
+<div class="flash">
+
+{{ message }}
+
+</div>
+
+{% endfor %}
+{% endif %}
+{% endwith %}
+
+<form method="POST">
+
+<label>
+
+Machine Name
+
+</label>
+
+<select name="machine_name" required>
+
+<option value="">Select Machine</option>
+
+<option>Tractor</option>
+
+<option>Harvester</option>
+
+<option>Drone Sprayer</option>
+
+<option>Rotavator</option>
+
+<option>Power Sprayer</option>
+
+<option>Cultivator</option>
+
+<option>Seed Drill</option>
+
+<option>Rice Transplanter</option>
+
+<option>Mini Tractor</option>
+
+<option>Thresher</option>
+
+</select>
+
+<label>
+
+Rent Per Day (₹)
+
+</label>
+
+<input
+type="number"
+name="rent"
+placeholder="Enter Rent Per Day"
+required>
+
+<label>
+
+Description
+
+</label>
+
+<textarea
+name="description"
+rows="4"
+placeholder="Enter Machine Description"
+required>
+
+</textarea>
+
+<label>
+
+Image Name
+
+</label>
+
+<input
+type="text"
+name="image"
+placeholder="Example : tractor.jpg"
+required>
+
+<small>
+
+Upload the image into
+
+<b>static/images/</b>
+
+and enter its file name here.
+
+</small>
+
+<br><br>
+
+<button type="submit">
+
+Add Machine
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

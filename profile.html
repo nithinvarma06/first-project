@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>My Profile</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+
+🚜 FarmRent
+
+</div>
+
+<ul>
+
+<li><a href="/farmer_dashboard">Dashboard</a></li>
+
+<li><a href="/booking_history">My Bookings</a></li>
+
+<li><a href="/profile">Profile</a></li>
+
+<li><a href="/farmer_logout">Logout</a></li>
+
+</ul>
+
+</nav>
+
+<div class="profile-container">
+
+<div class="profile-card">
+
+<h1>
+
+Farmer Profile
+
+</h1>
+
+<img
+src="{{ url_for('static', filename='images/farmer.png') }}"
+class="profile-image">
+
+<table class="profile-table">
+
+<tr>
+
+<th>Full Name</th>
+
+<td>{{ farmer.name }}</td>
+
+</tr>
+
+<tr>
+
+<th>Phone</th>
+
+<td>{{ farmer.phone }}</td>
+
+</tr>
+
+<tr>
+
+<th>Email</th>
+
+<td>{{ farmer.email }}</td>
+
+</tr>
+
+<tr>
+
+<th>Village</th>
+
+<td>{{ farmer.village }}</td>
+
+</tr>
+
+<tr>
+
+<th>Mandal</th>
+
+<td>{{ farmer.mandal }}</td>
+
+</tr>
+
+<tr>
+
+<th>District</th>
+
+<td>{{ farmer.district }}</td>
+
+</tr>
+
+<tr>
+
+<th>State</th>
+
+<td>{{ farmer.state }}</td>
+
+</tr>
+
+<tr>
+
+<th>PIN Code</th>
+
+<td>{{ farmer.pincode }}</td>
+
+</tr>
+
+<tr>
+
+<th>Address</th>
+
+<td>{{ farmer.address }}</td>
+
+</tr>
+
+</table>
+
+<div class="profile-buttons">
+
+<a href="/farmer_dashboard"
+class="action-btn">
+
+Back to Dashboard
+
+</a>
+
+<a href="/farmer_logout"
+class="logout-btn">
+
+Logout
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

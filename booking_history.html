@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">
+        🚜 FarmRent
+    </div>
+
+    <ul>
+        <li><a href="/farmer_dashboard">Dashboard</a></li>
+        <li><a href="/booking_history">My Bookings</a></li>
+        <li><a href="/profile">Profile</a></li>
+        <li><a href="/farmer_logout">Logout</a></li>
+    </ul>
+</nav>
+
+<div class="page-container">
+
+    <h1 class="page-title">My Booking History</h1>
+
+    {% if bookings and bookings|length > 0 %}
+
+    <table class="booking-table">
+
+        <tr>
+            <th>ID</th>
+            <th>Machine</th>
+            <th>Start</th>
+            <th>End</th>
+            <th>Days</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Owner Details</th>
+        </tr>
+
+        {% for booking in bookings %}
+
+        <tr>
+            <td>{{ booking.booking_id }}</td>
+            <td>{{ booking.machine_name }}</td>
+            <td>{{ booking.start_date }}</td>
+            <td>{{ booking.end_date }}</td>
+            <td>{{ booking.days }}</td>
+            <td>₹{{ booking.total_amount }}</td>
+
+            <td>
+                {% if booking.booking_status == "Pending" %}
+                    <span class="pending">Pending</span>
+
+                {% elif booking.booking_status == "Approved" %}
+                    <span class="approved">Approved</span>
+
+                {% else %}
+                    <span class="rejected">{{ booking.booking_status }}</span>
+                {% endif %}
+            </td>
+
+            <td>
+                {% if booking.booking_status == "Approved" %}
+                    <b>Owner:</b> FarmRent Admin <br>
+                    <b>Phone:</b> 9876543210 <br>
+                    <b>Pickup:</b> Rajahmundry
+                {% else %}
+                    Not Available
+                {% endif %}
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    {% else %}
+
+    <div class="empty-box">
+        <h2>No Bookings Found</h2>
+        <p>Book a machine to see your booking history.</p>
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

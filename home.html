@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FarmRent - Smart Farm Equipment Rental</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- Navigation -->
+
+<nav>
+
+    <div class="logo">
+        🚜 FarmRent
+    </div>
+
+    <ul>
+
+        <li>
+            <a href="/">Home</a>
+        </li>
+
+        <li>
+            <a href="/farmer_login">
+                Farmer Login
+            </a>
+        </li>
+
+        <li>
+            <a href="/farmer_register">
+                Farmer Register
+            </a>
+        </li>
+
+        <li>
+            <a href="/owner_login">
+                Owner Login
+            </a>
+        </li>
+
+    </ul>
+
+</nav>
+
+
+<!-- Hero Section -->
+
+<section class="hero">
+
+    <div class="hero-text">
+
+        <h1>
+
+            Smart Farming Equipment Rental System
+
+        </h1>
+
+        <p>
+
+            Book tractors, harvesters, drone sprayers,
+            rotavators and other modern agricultural
+            equipment with easy online booking.
+
+        </p>
+
+        <div class="buttons">
+
+            <a href="/farmer_register"
+               class="btn">
+
+                Register Now
+
+            </a>
+
+            <a href="/farmer_login"
+               class="btn2">
+
+                Login
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="hero-image">
+
+        <img src="{{ url_for('static',
+        filename='images/tractor.jpg') }}">
+
+    </div>
+
+</section>
+
+
+<!-- Equipment Section -->
+
+<section class="equipment">
+
+<h1>
+
+Available Equipment
+
+</h1>
+
+<div class="equipment-grid">
+
+<div class="equipment-card">
+
+<img src="{{ url_for('static',
+filename='images/tractor.jpg') }}">
+
+<h2>Tractor</h2>
+
+<p>₹1500 / Day</p>
+
+</div>
+
+<div class="equipment-card">
+
+<img src="{{ url_for('static',
+filename='images/harvester.jpg') }}">
+
+<h2>Harvester</h2>
+
+<p>₹4000 / Day</p>
+
+</div>
+
+<div class="equipment-card">
+
+<img src="{{ url_for('static',
+filename='images/drone.jpg') }}">
+
+<h2>Drone Sprayer</h2>
+
+<p>₹3500 / Day</p>
+
+</div>
+
+<div class="equipment-card">
+
+<img src="{{ url_for('static',
+filename='images/rotavator.jpg') }}">
+
+<h2>Rotavator</h2>
+
+<p>₹1200 / Day</p>
+
+</div>
+
+<div class="equipment-card">
+
+<img src="{{ url_for('static',
+filename='images/sprayer.jpg') }}">
+
+<h2>Power Sprayer</h2>
+
+<p>₹700 / Day</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- Footer -->
+
+<footer>
+
+<p>
+
+© 2026 Smart Farm Equipment Rental System
+
+</p>
+
+</footer>
+
+</body>
+</html>

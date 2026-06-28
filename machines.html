@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Manage Machines</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<!-- Navigation -->
+
+<nav>
+
+<div class="logo">
+
+🚜 FarmRent Admin
+
+</div>
+
+<ul>
+
+<li><a href="/owner_dashboard">Dashboard</a></li>
+
+<li><a href="/machines">Machines</a></li>
+
+<li><a href="/pending_bookings">Pending</a></li>
+
+<li><a href="/approved_bookings">Approved</a></li>
+
+<li><a href="/owner_logout">Logout</a></li>
+
+</ul>
+
+</nav>
+
+<div class="page-container">
+
+<h1 class="page-title">
+
+Manage Equipment
+
+</h1>
+
+<div style="text-align:center; margin-bottom:20px;">
+
+<a href="/add_machine" class="add-btn">
+
+➕ Add New Machine
+
+</a>
+
+</div>
+
+<table class="machine-table">
+
+<tr>
+
+<th>ID</th>
+
+<th>Image</th>
+
+<th>Machine</th>
+
+<th>Rent/Day</th>
+
+<th>Description</th>
+
+<th>Status</th>
+
+<th>Actions</th>
+
+</tr>
+
+{% for machine in machines %}
+
+<tr>
+
+<td>{{ machine.machine_id }}</td>
+
+<td>
+
+<img src="{{ url_for('static',
+filename='images/' + machine.image) }}"
+class="table-image">
+
+</td>
+
+<td>{{ machine.machine_name }}</td>
+
+<td>
+
+₹{{ machine.rent_per_day }}
+
+</td>
+
+<td>{{ machine.description }}</td>
+
+<td>
+
+{% if machine.status=="Available" %}
+
+<span class="available">
+
+Available
+
+</span>
+
+{% else %}
+
+<span class="notavailable">
+
+{{ machine.status }}
+
+</span>
+
+{% endif %}
+
+</td>
+
+<td>
+
+<a href="/edit_machine/{{ machine.machine_id }}"
+class="edit-btn">
+
+Edit
+
+</a>
+
+<a href="/delete_machine/{{ machine.machine_id }}"
+class="delete-btn"
+onclick="return confirm('Delete this machine?')">
+
+Delete
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+
+</html>

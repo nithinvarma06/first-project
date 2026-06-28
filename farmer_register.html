@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Farmer Registration</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<nav>
+
+    <div class="logo">
+
+        🚜 FarmRent
+
+    </div>
+
+    <ul>
+
+        <li><a href="/">Home</a></li>
+
+        <li><a href="/farmer_login">Login</a></li>
+
+        <li><a href="/owner_login">Owner</a></li>
+
+    </ul>
+
+</nav>
+
+<div class="register-container">
+
+<div class="register-card">
+
+<h1>
+
+Farmer Registration
+
+</h1>
+
+<!-- Flash Messages -->
+
+{% with messages = get_flashed_messages() %}
+
+{% if messages %}
+
+{% for message in messages %}
+
+<div class="flash">
+
+{{ message }}
+
+</div>
+
+{% endfor %}
+
+{% endif %}
+
+{% endwith %}
+
+<form method="POST">
+
+<input
+type="text"
+name="name"
+placeholder="Full Name"
+required>
+
+<input
+type="text"
+name="phone"
+placeholder="Phone Number"
+required>
+
+<input
+type="email"
+name="email"
+placeholder="Email Address"
+required>
+
+<input
+type="password"
+name="password"
+placeholder="Password"
+required>
+
+<input
+type="text"
+name="village"
+placeholder="Village"
+required>
+
+<input
+type="text"
+name="mandal"
+placeholder="Mandal"
+required>
+
+<input
+type="text"
+name="district"
+placeholder="District"
+required>
+
+<input
+type="text"
+name="state"
+placeholder="State"
+required>
+
+<input
+type="text"
+name="pincode"
+placeholder="PIN Code"
+required>
+
+<textarea
+name="address"
+placeholder="Complete Address"
+rows="4"
+required></textarea>
+
+<button type="submit">
+
+Register
+
+</button>
+
+</form>
+
+<p>
+
+Already have an account?
+
+<a href="/farmer_login">
+
+Login Here
+
+</a>
+
+</p>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

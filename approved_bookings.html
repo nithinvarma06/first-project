@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Approved Bookings</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+
+🚜 FarmRent Admin
+
+</div>
+
+<ul>
+
+<li><a href="/owner_dashboard">Dashboard</a></li>
+
+<li><a href="/machines">Machines</a></li>
+
+<li><a href="/pending_requests">Pending</a></li>
+
+<li><a href="/approved_bookings">Approved</a></li>
+
+<li><a href="/owner_logout">Logout</a></li>
+
+</ul>
+
+</nav>
+
+<div class="page-container">
+
+<h1 class="page-title">
+
+Approved Bookings
+
+</h1>
+
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+{% for message in messages %}
+
+<div class="flash">
+
+{{ message }}
+
+</div>
+
+{% endfor %}
+{% endif %}
+{% endwith %}
+
+{% if bookings %}
+
+<table class="booking-table">
+
+<tr>
+
+<th>Booking ID</th>
+
+<th>Farmer</th>
+
+<th>Phone</th>
+
+<th>Address</th>
+
+<th>Machine</th>
+
+<th>Start Date</th>
+
+<th>End Date</th>
+
+<th>Days</th>
+
+<th>Total Amount</th>
+
+<th>Status</th>
+
+</tr>
+
+{% for booking in bookings %}
+
+<tr>
+
+<td>{{ booking.booking_id }}</td>
+
+<td>{{ booking.farmer_name }}</td>
+
+<td>{{ booking.farmer_phone }}</td>
+
+<td>{{ booking.farmer_address }}</td>
+
+<td>{{ booking.machine_name }}</td>
+
+<td>{{ booking.start_date }}</td>
+
+<td>{{ booking.end_date }}</td>
+
+<td>{{ booking.days }}</td>
+
+<td>₹{{ booking.total_amount }}</td>
+
+<td>
+
+<span class="approved">
+
+{{ booking.booking_status }}
+
+</span>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% else %}
+
+<div class="empty-box">
+
+<h2>
+
+No Approved Bookings
+
+</h2>
+
+<p>
+
+There are no approved bookings yet.
+
+</p>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+
+</html>

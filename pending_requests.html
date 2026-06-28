@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Pending Bookings</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+
+🚜 FarmRent Admin
+
+</div>
+
+<ul>
+
+<li><a href="/owner_dashboard">Dashboard</a></li>
+
+<li><a href="/machines">Machines</a></li>
+
+<li><a href="/pending_requests">Pending</a></li>
+
+<li><a href="/approved_bookings">Approved</a></li>
+
+<li><a href="/owner_logout">Logout</a></li>
+
+</ul>
+
+</nav>
+
+<div class="page-container">
+
+<h1 class="page-title">
+
+Pending Booking Requests
+
+</h1>
+
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+{% for message in messages %}
+
+<div class="flash">
+
+{{ message }}
+
+</div>
+
+{% endfor %}
+{% endif %}
+{% endwith %}
+
+{% if bookings %}
+
+<table class="booking-table">
+
+<tr>
+
+<th>ID</th>
+
+<th>Farmer</th>
+
+<th>Phone</th>
+
+<th>Address</th>
+
+<th>Machine</th>
+
+<th>Start</th>
+
+<th>End</th>
+
+<th>Days</th>
+
+<th>Amount</th>
+
+<th>Status</th>
+
+<th>Action</th>
+
+</tr>
+
+{% for booking in bookings %}
+
+<tr>
+
+<td>{{ booking.booking_id }}</td>
+
+<td>{{ booking.farmer_name }}</td>
+
+<td>{{ booking.farmer_phone }}</td>
+
+<td>{{ booking.farmer_address }}</td>
+
+<td>{{ booking.machine_name }}</td>
+
+<td>{{ booking.start_date }}</td>
+
+<td>{{ booking.end_date }}</td>
+
+<td>{{ booking.days }}</td>
+
+<td>
+
+₹{{ booking.total_amount }}
+
+</td>
+
+<td>
+
+<span class="pending">
+
+{{ booking.booking_status }}
+
+</span>
+
+</td>
+
+<td>
+
+<a href="/approve/{{ booking.booking_id }}"
+class="approve-btn"
+onclick="return confirm('Approve this booking?')">
+
+Approve
+
+</a>
+
+<a href="/reject/{{ booking.booking_id }}"
+class="reject-btn"
+onclick="return confirm('Reject this booking?')">
+
+Reject
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% else %}
+
+<div class="empty-box">
+
+<h2>
+
+No Pending Bookings
+
+</h2>
+
+<p>
+
+All booking requests have been processed.
+
+</p>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+
+</html>

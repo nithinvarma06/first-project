@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Farmer Dashboard</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<!-- Navigation -->
+
+<nav>
+
+<div class="logo">
+
+🚜 FarmRent
+
+</div>
+
+<ul>
+
+<li><a href="/farmer_dashboard">Home</a></li>
+
+<li><a href="/booking_history">My Bookings</a></li>
+
+<li><a href="/profile">Profile</a></li>
+
+<li><a href="/farmer_logout">Logout</a></li>
+
+</ul>
+
+</nav>
+
+<!-- Welcome -->
+
+<div class="welcome">
+
+<h1>
+
+Welcome {{ farmer }}
+
+</h1>
+
+<p>
+
+Book modern farming equipment easily.
+
+</p>
+
+</div>
+
+<!-- Available Machines -->
+
+<h1 class="page-title">
+
+Available Equipment
+
+</h1>
+
+<div class="card-container">
+
+{% for machine in machines %}
+
+<div class="card">
+
+<img src="{{ url_for('static',
+filename='images/' + machine.image) }}">
+
+<div class="card-body">
+
+<h2>
+
+{{ machine.machine_name }}
+
+</h2>
+
+<p>
+
+{{ machine.description }}
+
+</p>
+
+<h3>
+
+₹{{ machine.rent_per_day }}/Day
+
+</h3>
+
+<p>
+
+Status :
+
+<span class="available">
+
+{{ machine.status }}
+
+</span>
+
+</p>
+
+<a href="/book/{{ machine.machine_id }}"
+
+class="book-btn">
+
+Book Now
+
+</a>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+
+</html>

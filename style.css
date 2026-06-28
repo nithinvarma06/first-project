@@ -1,0 +1,1774 @@
+/* ==========================================
+   FARMRENT - PROFESSIONAL CSS
+   PART 1
+==========================================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+}
+
+body{
+    background:#f4f8f3;
+    color:#333;
+    min-height:100vh;
+}
+
+/* Smooth scrolling */
+html{
+    scroll-behavior:smooth;
+}
+
+/* ===========================
+   NAVIGATION
+=========================== */
+
+nav{
+    width:100%;
+    background:#1b5e20;
+    color:#fff;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 8%;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    box-shadow:0 3px 10px rgba(0,0,0,.15);
+}
+
+.logo{
+    font-size:30px;
+    font-weight:bold;
+    color:#fff;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+}
+
+nav ul li{
+    margin-left:25px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-size:17px;
+    transition:.3s;
+    padding:8px 15px;
+    border-radius:6px;
+}
+
+nav ul li a:hover{
+    background:#43a047;
+}
+
+/* ===========================
+   HERO SECTION
+=========================== */
+
+.hero{
+
+    width:100%;
+    min-height:90vh;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:70px 8%;
+
+    background:linear-gradient(
+    135deg,
+    #2e7d32,
+    #66bb6a);
+
+}
+
+.hero-text{
+
+    width:50%;
+
+}
+
+.hero-text h1{
+
+    font-size:55px;
+
+    color:white;
+
+    margin-bottom:20px;
+
+}
+
+.hero-text p{
+
+    font-size:20px;
+
+    line-height:32px;
+
+    color:#ecfdf3;
+
+    margin-bottom:35px;
+
+}
+
+.hero-image{
+
+    width:45%;
+    text-align:center;
+
+}
+
+.hero-image img{
+
+    width:100%;
+    max-width:520px;
+
+    border-radius:20px;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.25);
+
+}
+
+/* ===========================
+   BUTTONS
+=========================== */
+
+.buttons{
+
+    display:flex;
+    gap:20px;
+
+}
+
+.btn{
+
+    text-decoration:none;
+
+    background:#ffb300;
+
+    color:#222;
+
+    padding:14px 28px;
+
+    border-radius:10px;
+
+    font-weight:bold;
+
+    transition:.3s;
+
+}
+
+.btn:hover{
+
+    background:#ffa000;
+
+    transform:translateY(-3px);
+
+}
+
+.btn2{
+
+    text-decoration:none;
+
+    background:white;
+
+    color:#2e7d32;
+
+    padding:14px 28px;
+
+    border-radius:10px;
+
+    font-weight:bold;
+
+    transition:.3s;
+
+}
+
+.btn2:hover{
+
+    background:#eeeeee;
+
+    transform:translateY(-3px);
+
+}
+
+/* Generic Button */
+
+button{
+
+    width:100%;
+
+    padding:14px;
+
+    border:none;
+
+    border-radius:8px;
+
+    background:#2e7d32;
+
+    color:white;
+
+    font-size:18px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+button:hover{
+
+    background:#1b5e20;
+
+}
+
+/* ===========================
+   EQUIPMENT SECTION
+=========================== */
+
+.equipment{
+
+    padding:70px 8%;
+
+}
+
+.equipment h1{
+
+    text-align:center;
+
+    margin-bottom:45px;
+
+    color:#2e7d32;
+
+    font-size:38px;
+
+}
+
+.equipment-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+
+    gap:30px;
+
+}
+
+.equipment-card{
+
+    background:white;
+
+    border-radius:15px;
+
+    overflow:hidden;
+
+    box-shadow:0 5px 20px rgba(0,0,0,.12);
+
+    transition:.3s;
+
+}
+
+.equipment-card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+.equipment-card img{
+
+    width:100%;
+
+    height:220px;
+
+    object-fit:cover;
+
+}
+
+.equipment-card h2{
+
+    text-align:center;
+
+    margin-top:15px;
+
+}
+
+.equipment-card p{
+
+    text-align:center;
+
+    color:#2e7d32;
+
+    font-size:20px;
+
+    font-weight:bold;
+
+    margin:15px 0 20px;
+
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+
+footer{
+
+    background:#1b5e20;
+
+    color:white;
+
+    text-align:center;
+
+    padding:18px;
+
+    margin-top:40px;
+
+}
+
+footer p{
+
+    font-size:16px;
+
+}
+
+/* ===========================
+   PAGE TITLE
+=========================== */
+
+.page-title{
+
+    text-align:center;
+
+    margin:35px 0;
+
+    color:#1b5e20;
+
+    font-size:38px;
+
+    font-weight:bold;
+
+}
+
+/* ==========================================
+   FARMRENT - PROFESSIONAL CSS
+   PART 2 - FORMS
+==========================================*/
+
+/* Login & Register Container */
+
+.login-container,
+.register-container,
+.form-container{
+
+    width:100%;
+    min-height:90vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:40px;
+
+    background:linear-gradient(
+    135deg,
+    #e8f5e9,
+    #c8e6c9);
+
+}
+
+/* Cards */
+
+.login-card,
+.register-card,
+.form-card{
+
+    width:100%;
+    max-width:650px;
+
+    background:white;
+
+    padding:40px;
+
+    border-radius:20px;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.15);
+
+}
+
+.login-card h1,
+.register-card h1,
+.form-card h1{
+
+    text-align:center;
+
+    color:#1b5e20;
+
+    margin-bottom:30px;
+
+    font-size:34px;
+
+}
+
+/* Labels */
+
+label{
+
+    display:block;
+
+    margin-top:15px;
+
+    margin-bottom:8px;
+
+    font-weight:600;
+
+    color:#2e7d32;
+
+}
+
+/* Inputs */
+
+input,
+select,
+textarea{
+
+    width:100%;
+
+    padding:14px;
+
+    border:1px solid #ccc;
+
+    border-radius:8px;
+
+    font-size:16px;
+
+    outline:none;
+
+    transition:.3s;
+
+}
+
+/* Focus */
+
+input:focus,
+select:focus,
+textarea:focus{
+
+    border-color:#2e7d32;
+
+    box-shadow:0 0 8px rgba(46,125,50,.3);
+
+}
+
+/* Textarea */
+
+textarea{
+
+    resize:vertical;
+
+}
+
+/* Button inside Forms */
+
+.login-card button,
+.register-card button,
+.form-card button{
+
+    margin-top:25px;
+
+}
+
+/* Flash Message */
+
+.flash{
+
+    background:#c8e6c9;
+
+    color:#1b5e20;
+
+    padding:12px;
+
+    border-radius:8px;
+
+    margin-bottom:20px;
+
+    text-align:center;
+
+    font-weight:bold;
+
+}
+
+/* Error Message (optional) */
+
+.error{
+
+    background:#ffcdd2;
+
+    color:#b71c1c;
+
+    padding:12px;
+
+    border-radius:8px;
+
+    margin-bottom:20px;
+
+}
+
+/* Success Message */
+
+.success{
+
+    background:#dcedc8;
+
+    color:#33691e;
+
+    padding:12px;
+
+    border-radius:8px;
+
+    margin-bottom:20px;
+
+}
+
+/* Paragraph */
+
+.login-card p,
+.register-card p,
+.form-card p{
+
+    margin-top:20px;
+
+    text-align:center;
+
+    font-size:16px;
+
+}
+
+/* Links */
+
+.login-card a,
+.register-card a,
+.form-card a{
+
+    color:#1b5e20;
+
+    text-decoration:none;
+
+    font-weight:bold;
+
+}
+
+.login-card a:hover,
+.register-card a:hover,
+.form-card a:hover{
+
+    text-decoration:underline;
+
+}
+
+/* Small Text */
+
+small{
+
+    color:#666;
+
+    font-size:14px;
+
+}
+
+/* Image Preview */
+
+.preview-image{
+
+    width:220px;
+
+    height:150px;
+
+    object-fit:cover;
+
+    border-radius:10px;
+
+    margin-top:15px;
+
+    border:2px solid #ddd;
+
+}
+
+/* Form Animation */
+
+.login-card,
+.register-card,
+.form-card{
+
+    animation:fadeIn .6s ease;
+
+}
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(30px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ==========================================
+   FARMRENT - PROFESSIONAL CSS
+   PART 3 - DASHBOARD
+==========================================*/
+
+/* Dashboard Container */
+
+.dashboard{
+
+    width:90%;
+
+    margin:40px auto;
+
+}
+
+/* Welcome Section */
+
+.welcome{
+
+    width:90%;
+
+    margin:30px auto;
+
+    background:linear-gradient(135deg,#2e7d32,#66bb6a);
+
+    color:white;
+
+    padding:40px;
+
+    border-radius:20px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+
+}
+
+.welcome h1{
+
+    font-size:40px;
+
+    margin-bottom:15px;
+
+}
+
+.welcome p{
+
+    font-size:20px;
+
+    opacity:.95;
+
+}
+
+/* Dashboard Heading */
+
+.dashboard h1{
+
+    text-align:center;
+
+    color:#1b5e20;
+
+    margin-bottom:10px;
+
+    font-size:38px;
+
+}
+
+.dashboard p{
+
+    text-align:center;
+
+    color:#666;
+
+    margin-bottom:35px;
+
+}
+
+/* Statistics Cards */
+
+.dashboard-cards{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+    gap:25px;
+
+    margin-bottom:40px;
+
+}
+
+.dashboard-card{
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:18px;
+
+    text-align:center;
+
+    box-shadow:0 10px 20px rgba(0,0,0,.10);
+
+    transition:.3s;
+
+}
+
+.dashboard-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 18px 35px rgba(0,0,0,.18);
+
+}
+
+.dashboard-card h2{
+
+    color:#2e7d32;
+
+    font-size:22px;
+
+    margin-bottom:20px;
+
+}
+
+.dashboard-card h1{
+
+    font-size:48px;
+
+    color:#1b5e20;
+
+}
+
+/* Admin Buttons */
+
+.admin-actions{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+    gap:20px;
+
+}
+
+/* Common Button */
+
+.action-btn{
+
+    display:block;
+
+    text-align:center;
+
+    text-decoration:none;
+
+    background:#2e7d32;
+
+    color:white;
+
+    padding:18px;
+
+    border-radius:12px;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    transition:.3s;
+
+}
+
+.action-btn:hover{
+
+    background:#1b5e20;
+
+    transform:translateY(-5px);
+
+}
+
+/* Logout Button */
+
+.logout-btn{
+
+    display:block;
+
+    text-align:center;
+
+    text-decoration:none;
+
+    background:#d32f2f;
+
+    color:white;
+
+    padding:18px;
+
+    border-radius:12px;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    transition:.3s;
+
+}
+
+.logout-btn:hover{
+
+    background:#b71c1c;
+
+}
+
+/* Page Container */
+
+.page-container{
+
+    width:92%;
+
+    margin:35px auto;
+
+}
+
+/* Card Layout */
+
+.card-container{
+
+    width:92%;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+
+    gap:30px;
+
+}
+
+/* Equipment Cards */
+
+.card{
+
+    background:white;
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.10);
+
+    transition:.3s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-10px);
+
+}
+
+.card img{
+
+    width:100%;
+
+    height:230px;
+
+    object-fit:cover;
+
+}
+
+.card-body{
+
+    padding:20px;
+
+}
+
+.card-body h2{
+
+    color:#1b5e20;
+
+    margin-bottom:12px;
+
+}
+
+.card-body p{
+
+    color:#555;
+
+    margin-bottom:12px;
+
+    line-height:24px;
+
+}
+
+.card-body h3{
+
+    color:#2e7d32;
+
+    margin-bottom:15px;
+
+}
+
+/* Status */
+
+.available{
+
+    color:#2e7d32;
+
+    font-weight:bold;
+
+}
+
+.notavailable{
+
+    color:#d32f2f;
+
+    font-weight:bold;
+
+}
+
+/* Book Button */
+
+.book-btn{
+
+    display:inline-block;
+
+    width:100%;
+
+    text-align:center;
+
+    text-decoration:none;
+
+    background:#43a047;
+
+    color:white;
+
+    padding:14px;
+
+    border-radius:8px;
+
+    font-weight:bold;
+
+    transition:.3s;
+
+}
+
+.book-btn:hover{
+
+    background:#2e7d32;
+
+}
+
+/* Add Button */
+
+.add-btn{
+
+    display:inline-block;
+
+    padding:14px 30px;
+
+    background:#2e7d32;
+
+    color:white;
+
+    text-decoration:none;
+
+    border-radius:10px;
+
+    font-weight:bold;
+
+    transition:.3s;
+
+}
+
+.add-btn:hover{
+
+    background:#1b5e20;
+
+}
+
+/* ==========================================
+   FARMRENT - PROFESSIONAL CSS
+   PART 4 - BOOKINGS & TABLES
+==========================================*/
+
+/* ===========================
+   BOOKING PAGE
+=========================== */
+
+.booking-container{
+
+    width:90%;
+
+    margin:40px auto;
+
+}
+
+.booking-card{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:35px;
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:20px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+
+}
+
+.left{
+
+    flex:1;
+
+    min-width:320px;
+
+}
+
+.right{
+
+    flex:1;
+
+    min-width:320px;
+
+}
+
+.booking-image{
+
+    width:100%;
+
+    height:420px;
+
+    object-fit:cover;
+
+    border-radius:15px;
+
+}
+
+.right h1{
+
+    color:#1b5e20;
+
+    margin-bottom:15px;
+
+}
+
+.right p{
+
+    color:#555;
+
+    line-height:28px;
+
+}
+
+.right h2{
+
+    color:#2e7d32;
+
+    margin:20px 0;
+
+}
+
+/* ===========================
+   BOOKING SUMMARY
+=========================== */
+
+.summary{
+
+    margin-top:20px;
+
+    background:#f1f8e9;
+
+    padding:20px;
+
+    border-left:6px solid #43a047;
+
+    border-radius:10px;
+
+}
+
+.summary h3{
+
+    color:#1b5e20;
+
+    margin-bottom:15px;
+
+}
+
+.summary p{
+
+    font-size:18px;
+
+    margin:10px 0;
+
+}
+
+/* ===========================
+   TABLES
+=========================== */
+
+.booking-table,
+.machine-table,
+.profile-table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    margin-top:30px;
+
+    background:white;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.12);
+
+    border-radius:10px;
+
+    overflow:hidden;
+
+}
+
+.booking-table th,
+.machine-table th,
+.profile-table th{
+
+    background:#2e7d32;
+
+    color:white;
+
+    padding:15px;
+
+    text-align:center;
+
+}
+
+.booking-table td,
+.machine-table td,
+.profile-table td{
+
+    padding:14px;
+
+    text-align:center;
+
+    border-bottom:1px solid #eee;
+
+}
+
+.booking-table tr:hover,
+.machine-table tr:hover{
+
+    background:#f9fff7;
+
+}
+
+/* ===========================
+   TABLE IMAGE
+=========================== */
+
+.table-image{
+
+    width:90px;
+
+    height:70px;
+
+    object-fit:cover;
+
+    border-radius:8px;
+
+}
+
+/* ===========================
+   STATUS BADGES
+=========================== */
+
+.pending{
+
+    background:#ff9800;
+
+    color:white;
+
+    padding:6px 12px;
+
+    border-radius:20px;
+
+    font-weight:bold;
+
+}
+
+.approved{
+
+    background:#4caf50;
+
+    color:white;
+
+    padding:6px 12px;
+
+    border-radius:20px;
+
+    font-weight:bold;
+
+}
+
+.rejected{
+
+    background:#e53935;
+
+    color:white;
+
+    padding:6px 12px;
+
+    border-radius:20px;
+
+    font-weight:bold;
+
+}
+
+/* ===========================
+   ACTION BUTTONS
+=========================== */
+
+.edit-btn{
+
+    display:inline-block;
+
+    padding:8px 14px;
+
+    background:#1976d2;
+
+    color:white;
+
+    text-decoration:none;
+
+    border-radius:6px;
+
+    margin:2px;
+
+}
+
+.edit-btn:hover{
+
+    background:#0d47a1;
+
+}
+
+.delete-btn{
+
+    display:inline-block;
+
+    padding:8px 14px;
+
+    background:#d32f2f;
+
+    color:white;
+
+    text-decoration:none;
+
+    border-radius:6px;
+
+    margin:2px;
+
+}
+
+.delete-btn:hover{
+
+    background:#b71c1c;
+
+}
+
+.approve-btn{
+
+    display:inline-block;
+
+    padding:8px 14px;
+
+    background:#43a047;
+
+    color:white;
+
+    text-decoration:none;
+
+    border-radius:6px;
+
+    margin:2px;
+
+}
+
+.approve-btn:hover{
+
+    background:#2e7d32;
+
+}
+
+.reject-btn{
+
+    display:inline-block;
+
+    padding:8px 14px;
+
+    background:#f44336;
+
+    color:white;
+
+    text-decoration:none;
+
+    border-radius:6px;
+
+    margin:2px;
+
+}
+
+.reject-btn:hover{
+
+    background:#c62828;
+
+}
+
+/* ===========================
+   EMPTY BOX
+=========================== */
+
+.empty-box{
+
+    background:white;
+
+    text-align:center;
+
+    padding:50px;
+
+    border-radius:15px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.10);
+
+}
+
+.empty-box h2{
+
+    color:#2e7d32;
+
+    margin-bottom:15px;
+
+}
+
+/* ===========================
+   PROFILE PAGE
+=========================== */
+
+.profile-container{
+
+    width:100%;
+
+    display:flex;
+
+    justify-content:center;
+
+    padding:40px;
+
+}
+
+.profile-card{
+
+    width:850px;
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:40px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+
+}
+
+.profile-card h1{
+
+    text-align:center;
+
+    color:#1b5e20;
+
+    margin-bottom:30px;
+
+}
+
+.profile-image{
+
+    width:170px;
+
+    height:170px;
+
+    border-radius:50%;
+
+    display:block;
+
+    margin:0 auto 30px;
+
+    object-fit:cover;
+
+    border:5px solid #43a047;
+
+}
+
+.profile-buttons{
+
+    display:flex;
+
+    gap:20px;
+
+    justify-content:center;
+
+    margin-top:30px;
+
+}
+
+/* ==========================================
+   FARMRENT - PROFESSIONAL CSS
+   PART 5 - RESPONSIVE & ANIMATIONS
+==========================================*/
+
+/* ---------- Smooth Animation ---------- */
+
+.card,
+.dashboard-card,
+.booking-card,
+.login-card,
+.register-card,
+.form-card,
+.profile-card,
+.equipment-card{
+
+    transition:all .35s ease;
+
+}
+
+.card:hover,
+.dashboard-card:hover,
+.equipment-card:hover{
+
+    transform:translateY(-8px);
+}
+
+/* ---------- Image Hover ---------- */
+
+.card img,
+.booking-image,
+.table-image,
+.preview-image{
+
+    transition:0.4s;
+
+}
+
+.card:hover img,
+.equipment-card:hover img{
+
+    transform:scale(1.05);
+
+}
+
+/* ---------- Scroll Bar ---------- */
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#e8f5e9;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#43a047;
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#2e7d32;
+
+}
+
+/* ---------- Selection ---------- */
+
+::selection{
+
+    background:#2e7d32;
+
+    color:white;
+
+}
+
+/* ---------- Input Placeholder ---------- */
+
+::placeholder{
+
+    color:#888;
+
+}
+
+/* ---------- Tables ---------- */
+
+.booking-table tr:nth-child(even),
+.machine-table tr:nth-child(even){
+
+    background:#fafafa;
+
+}
+
+/* ---------- Mobile ---------- */
+
+@media(max-width:1000px){
+
+.hero{
+
+    flex-direction:column;
+
+    text-align:center;
+
+    padding:40px;
+
+}
+
+.hero-text{
+
+    width:100%;
+
+}
+
+.hero-image{
+
+    width:100%;
+
+    margin-top:30px;
+
+}
+
+.hero-text h1{
+
+    font-size:42px;
+
+}
+
+.booking-card{
+
+    flex-direction:column;
+
+}
+
+.left,
+.right{
+
+    width:100%;
+
+}
+
+.profile-card{
+
+    width:100%;
+
+}
+
+}
+
+/* Tablet */
+
+@media(max-width:768px){
+
+nav{
+
+    flex-direction:column;
+
+    padding:20px;
+
+}
+
+nav ul{
+
+    flex-wrap:wrap;
+
+    justify-content:center;
+
+    margin-top:15px;
+
+}
+
+nav ul li{
+
+    margin:10px;
+
+}
+
+.dashboard-cards{
+
+    grid-template-columns:1fr;
+
+}
+
+.admin-actions{
+
+    grid-template-columns:1fr;
+
+}
+
+.card-container{
+
+    grid-template-columns:1fr;
+
+}
+
+.equipment-grid{
+
+    grid-template-columns:1fr;
+
+}
+
+.login-card,
+.register-card,
+.form-card{
+
+    padding:25px;
+
+}
+
+.booking-table,
+.machine-table{
+
+    display:block;
+
+    overflow-x:auto;
+
+    white-space:nowrap;
+
+}
+
+}
+
+/* Small Mobile */
+
+@media(max-width:500px){
+
+.hero-text h1{
+
+    font-size:32px;
+
+}
+
+.hero-text p{
+
+    font-size:17px;
+
+}
+
+.page-title{
+
+    font-size:28px;
+
+}
+
+.logo{
+
+    font-size:24px;
+
+}
+
+button{
+
+    font-size:16px;
+
+}
+
+}
+
+/* ---------- Footer ---------- */
+
+footer{
+
+    margin-top:60px;
+
+}
+
+/* ---------- Loading Animation ---------- */
+
+@keyframes zoomIn{
+
+    from{
+
+        opacity:0;
+
+        transform:scale(.9);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:scale(1);
+
+    }
+
+}
+
+.dashboard-card,
+.card,
+.booking-card,
+.profile-card{
+
+    animation:zoomIn .5s ease;
+
+}
+
+/* ---------- Shadow Effects ---------- */
+
+button,
+.btn,
+.btn2,
+.book-btn,
+.action-btn,
+.add-btn,
+.approve-btn,
+.reject-btn,
+.edit-btn,
+.delete-btn{
+
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+
+}
+
+/* ---------- Hover Glow ---------- */
+
+button:hover,
+.book-btn:hover,
+.action-btn:hover{
+
+    box-shadow:0 8px 20px rgba(46,125,50,.35);
+
+}
